@@ -2,17 +2,30 @@ using UnityEngine;
 
 public class MoveForward : MonoBehaviour
 {
+    // // ENCAPSULATION: Validates speed so movement cannot use a negative value
+    [SerializeField] private float speed = 40.0f;
 
-   public float speed=40.0f;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public float Speed
     {
-        
+        get => speed;
+        private set => speed = Mathf.Max(0f, value);
     }
 
-    // Update is called once per frame
-    void Update()
+    // // ABSTRACTION: Centralizes forward movement and Game Over pause check
+    private void Update()
     {
-        transform.Translate(Vector3.forward*Time.deltaTime*speed);
+        if (IsGameOver()) return;
+
+        Move();
+    }
+
+    private bool IsGameOver()
+    {
+        return GameManager.Instance != null && GameManager.Instance.IsGameOver;
+    }
+
+    private void Move()
+    {
+        transform.Translate(Vector3.forward * Time.deltaTime * Speed);
     }
 }
