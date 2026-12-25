@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using TMPro; // Needed for TextMeshPro UI
 
 public class GameManager : MonoBehaviour
@@ -11,29 +12,30 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI livesText;
     public TextMeshProUGUI scoreText;
     public GameObject gameOverText; // UI Text or Panel for Game Over
+    public GameObject restartButton; // Restart Button GameObject
+
+    public bool IsGameOver { get; private set; }
 
     void Start()
     {
-        // Hide Game Over text at the start
-        if (gameOverText != null) 
-        {
-            gameOverText.SetActive(false);
-        }
+        Time.timeScale = 1f;
+        IsGameOver = false;
 
+        SetGameOverUI(false);
         UpdateUI();
     }
 
     public void AddLives(int value)
     {
+        if (IsGameOver) return;
+
         lives += value;
 
         if (lives <= 0)
         {
             lives = 0;
-            if (gameOverText != null) 
-            {
-                gameOverText.SetActive(true);
-            }
+            IsGameOver = true;
+            SetGameOverUI(true);
             Debug.Log("Game Over");
         }
 
@@ -41,9 +43,33 @@ public class GameManager : MonoBehaviour
     }
 
     public void AddScore(int value)
-    { 
+    {
+        if (IsGameOver) return;
+
         score += value;
         UpdateUI();
+    }
+
+    // Hook this up to the Restart Button's OnClick() event in the Inspector
+    public void RestartGame()
+    {
+        Time.timeScale = 1f;
+        Scene activeScene = SceneManager.GetActiveScene();
+        SceneManager.LoadScene(activeScene.buildIndex);
+    }
+
+    // // ABSTRACTION: Centralizes Game Over UI visibility changes
+    private void SetGameOverUI(bool isVisible)
+    {
+        if (gameOverText != null)
+        {
+            gameOverText.SetActive(isVisible);
+        }
+
+        if (restartButton != null)
+        {
+            restartButton.SetActive(isVisible);
+        }
     }
 
     // Helper method to refresh text on screen

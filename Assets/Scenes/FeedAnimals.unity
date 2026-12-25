@@ -815,6 +815,7 @@ MonoBehaviour:
   livesText: {fileID: 1845189357}
   scoreText: {fileID: 85307598}
   gameOverText: {fileID: 2095119460}
+  restartButton: {fileID: 299061444}
 --- !u!4 &430832007
 Transform:
   m_ObjectHideFlags: 0
