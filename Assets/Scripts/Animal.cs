@@ -12,6 +12,41 @@ public class Animal : MonoBehaviour
     // // ENCAPSULATION: Backing fields protect speed and feeding state from invalid edits
     [SerializeField] private float speed = 4.0f;
 
+    [Header("Audio")]
+[SerializeField] protected AudioSource audioSource;
+
+[SerializeField] protected AudioClip fullyFedClip;
+
+
+
+protected virtual void PlayFullyFedSound()
+{
+    if (fullyFedClip == null)
+    {
+        Debug.LogWarning($"{name}: fullyFedClip is NULL (check Prefab override).", this);
+        return;
+    }
+
+    float volume = audioSource != null ? audioSource.volume : 1f;
+
+    GameObject tempAudio = new GameObject("FullyFedSound");
+    AudioSource source = tempAudio.AddComponent<AudioSource>();
+    source.clip = fullyFedClip;
+    source.volume = volume;
+    source.spatialBlend = 0f; // 2D so distance never kills the sound
+    source.Play();
+
+    Destroy(tempAudio, fullyFedClip.length);
+}
+
+private void EnsureAudioSource()
+{
+    if (audioSource == null)
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
+}
+
     public float Speed
     {
         get => speed;

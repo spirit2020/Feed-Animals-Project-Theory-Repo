@@ -116,6 +116,8 @@ private void ClearAnimalsInScene()
     }
 }
 
+     
+
     private void SetGameOverUI(bool isVisible)
     {
         if (gameOverText != null)

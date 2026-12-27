@@ -180,3 +180,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 661902d5fe6680c4c9fde1b21a5e986f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DetectCollisionPlayer
+  feedClip: {fileID: 8300000, guid: fffba9af2b1ee46498e43e34fdc8072b, type: 3}
+  feedVolume: 0.8

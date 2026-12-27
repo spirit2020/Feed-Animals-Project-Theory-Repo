@@ -14,11 +14,13 @@ public class Dog : Animal
     // // POLYMORPHISM: Dogs award bonus points when fully fed
     protected override void OnFullyFed()
     {
+
+        PlayFullyFedSound();
         if (gameManager != null)
         {
             gameManager.AddScore(amountToBeFed + bonusPoints);
         }
 
-        Destroy(gameObject, 0.1f);
+        Destroy(gameObject);
     }
 }

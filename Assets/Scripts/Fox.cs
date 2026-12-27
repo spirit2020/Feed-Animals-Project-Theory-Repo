@@ -26,12 +26,13 @@ public class Fox : Animal
     // // POLYMORPHISM: Foxes grant a small life-recovery bonus when full
     protected override void OnFullyFed()
     {
+        PlayFullyFedSound();
         if (gameManager != null)
         {
             gameManager.AddScore(amountToBeFed + 1);
             gameManager.AddLives(1);
         }
 
-        Destroy(gameObject, 0.1f);
+        Destroy(gameObject);
     }
 }

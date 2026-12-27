@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// // INHERITANCE: Deer derives from Animal
+// // INHERITANCE: Cow derives from Animal
 public class Cow : Animal
 {
     [SerializeField] private int graceBonus = 3;
@@ -11,14 +11,15 @@ public class Cow : Animal
         base.Start();
     }
 
-    // // POLYMORPHISM: Deer grant a bonus and slight delay before destruction
+     // POLYMORPHISM: Deer grant a bonus and slight delay before destruction
     protected override void OnFullyFed()
     {
+        PlayFullyFedSound();
         if (gameManager != null)
         {
             gameManager.AddScore(graceBonus);
         }
 
-        Destroy(gameObject, 0.25f);
+        Destroy(gameObject);
     }
 }

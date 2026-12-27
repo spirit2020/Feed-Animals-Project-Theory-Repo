@@ -1156,6 +1156,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 661902d5fe6680c4c9fde1b21a5e986f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DetectCollisionWithPlayerAndFood
+  feedClip: {fileID: 8300000, guid: fffba9af2b1ee46498e43e34fdc8072b, type: 3}
+  feedVolume: 0.8
 --- !u!114 &3693900426634703340
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1171,6 +1173,9 @@ MonoBehaviour:
   hungerSlider: {fileID: 0}
   amountToBeFed: 3
   speed: 4
+  audioSource: {fileID: 0}
+  feedClip: {fileID: 0}
+  fullyFedClip: {fileID: 0}
   speedBoostOnFeed: 1.25
 --- !u!1 &9192587244732069018
 GameObject:
