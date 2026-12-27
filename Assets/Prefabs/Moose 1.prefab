@@ -1004,6 +1004,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fdc5b00672573dc498d7570697817a38, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestroyOutOfBounds
+  missedAnimalClip: {fileID: 8300000, guid: 21715982fc27a7941955218924aa0891, type: 3}
+  feedVolume: 0.8
 --- !u!54 &2288597435854960462
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -1115,6 +1117,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DetectCollisionWithPlayerAndFood
   feedClip: {fileID: 8300000, guid: fffba9af2b1ee46498e43e34fdc8072b, type: 3}
   feedVolume: 1
+  oufClip: {fileID: 8300000, guid: d1ff351d846af714ca5e977a5886bc3d, type: 3}
 --- !u!114 &3895546211898131104
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1131,7 +1134,6 @@ MonoBehaviour:
   amountToBeFed: 3
   speed: 4
   audioSource: {fileID: 5330661786320554644}
-  feedClip: {fileID: 0}
   fullyFedClip: {fileID: 8300000, guid: be3c2fdb0f4c2624ca1b80793c829645, type: 3}
   heavyReward: 5
 --- !u!82 &5330661786320554644

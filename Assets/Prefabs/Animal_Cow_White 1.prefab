@@ -2286,7 +2286,6 @@ MonoBehaviour:
   amountToBeFed: 3
   speed: 4
   audioSource: {fileID: -8907913752163787880}
-  feedClip: {fileID: 8300000, guid: fffba9af2b1ee46498e43e34fdc8072b, type: 3}
   fullyFedClip: {fileID: 8300000, guid: cbd2ee8136a18a7439100a59ee0ac50c, type: 3}
   graceBonus: 3
 --- !u!114 &941537162221809704
@@ -2301,6 +2300,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fdc5b00672573dc498d7570697817a38, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DestroyOutOfBounds
+  missedAnimalClip: {fileID: 8300000, guid: 21715982fc27a7941955218924aa0891, type: 3}
+  feedVolume: 0.8
 --- !u!114 &1298768683707518811
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2315,6 +2316,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DetectCollisions
   feedClip: {fileID: 8300000, guid: 0d66b753f9fbd7b418f569c37d4fefd4, type: 3}
   feedVolume: 1
+  oufClip: {fileID: 8300000, guid: d1ff351d846af714ca5e977a5886bc3d, type: 3}
 --- !u!54 &3958356270761780086
 Rigidbody:
   m_ObjectHideFlags: 0

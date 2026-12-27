@@ -6,6 +6,8 @@ public class DetectCollisions : MonoBehaviour
     [SerializeField] private AudioClip feedClip;
     [SerializeField] [Range(0f, 1f)] private float feedVolume = 0.8f;
 
+    [SerializeField] private AudioClip oufClip;
+
     // Track if THIS specific object has already registered a collision
     private bool hasTriggered = false;
     private GameManager gameManager;
@@ -28,6 +30,7 @@ public class DetectCollisions : MonoBehaviour
             if (gameManager != null)
             {
                 gameManager.AddLives(-1);
+                PlayOufSound(other.transform.position);
             }
             Destroy(gameObject);
         }
@@ -49,6 +52,14 @@ public class DetectCollisions : MonoBehaviour
         if (feedClip != null)
         {
             Play2DSound(feedClip, position, feedVolume, "FeedSound");
+        }
+    }
+
+      private void PlayOufSound(Vector3 position)
+    {
+        if (oufClip != null)
+        {
+            Play2DSound(oufClip, position, feedVolume, "FeedSound");
         }
     }
 
